@@ -68,8 +68,8 @@ li {
     padding: 10px;
     margin-top: 10px;
     display: flex;
-    gap: 5px;
     align-items: center;
+    overflow-wrap: anywhere;
     border-radius: 10px;
     font-size: 18px;
 }
@@ -82,10 +82,11 @@ li {
 .delete {
     background: #e53935;
     color: white;
-    margin-left: auto;
+    margin-left: 10px;
 }
 
 .complete {
-    background: #4caf50;
+    background: #4a87c4;
     color: white;
+    margin-left: auto;
 }

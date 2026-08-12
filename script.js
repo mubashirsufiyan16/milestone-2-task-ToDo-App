@@ -8,33 +8,36 @@ addBtn.onclick = function () {
         return;
     }
 
-    list.innerHTML += `
-        <li>
-            <span>
-                ${input.value}
-            </span>
+    const li = document.createElement("li");
 
-            <button class="delete" onclick="deleteTask(this)">
-                Delete
-            </button>
+    const text = document.createElement("p");
+    text.textContent = input.value;
 
-            <button class="complete" onclick="completeTask(this)">
-                complete
-            </button>
-        </li>
-    `;
+    const complete_btn = document.createElement("button");
+    complete_btn.textContent = "Complete";
+    complete_btn.classList.add("complete");
+
+    const dlt_btn = document.createElement("button");
+    dlt_btn.textContent = "Delete";
+    dlt_btn.classList.add("delete");
+
+    complete_btn.onclick = function () {
+        text.classList.add("completed");
+    };
+
+    dlt_btn.onclick = function () {
+        deleteTask(this);
+    };
+
+    li.appendChild(text);
+    li.appendChild(complete_btn);
+    li.appendChild(dlt_btn);
+
+    list.appendChild(li);
 
     input.value = "";
 };
-function completeTask(button) {
-    button.parentElement
-    .querySelector("span")
-    .classList
-    .add("completed");
-}
-
 
 function deleteTask(button) {
-    button.parentElement
-    .remove();
+    button.parentElement.remove();
 }
